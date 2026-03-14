@@ -2,6 +2,34 @@
 
 A local-first, privacy-focused web application for automated meeting transcription and summarization. The entire AI pipeline runs on your hardware—zero cloud dependencies, no API keys, and complete data privacy.
 
+## Application Overview
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot_1.png">
+  <img alt="AI Meeting Summarizer Main Screen" src=".github/assets/screenshot_1.png" width="800">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot_2.png">
+  <img alt="AI Meeting Summarizer Processing" src=".github/assets/screenshot_2.png" width="800">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot_3.png">
+  <img alt="AI Meeting Summarizer Summary Screen" src=".github/assets/screenshot_3.png" width="800">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot_4.png">
+  <img alt="AI Meeting Summarizer Action List Screen" src=".github/assets/screenshot_4.png" width="800">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot_5.png">
+  <img alt="AI Meeting Summarizer Transcript Screen" src=".github/assets/screenshot_5.png" width="800">
+</picture>
+
+
 ## Core Features
 
 - **Local AI Pipeline**: Leverages OpenAI Whisper for timestamped transcription and Ollama (Local LLMs) for summarization.
