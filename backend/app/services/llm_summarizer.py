@@ -283,23 +283,61 @@ class LLMSummarizer:
         )
 
     @staticmethod
+    def _extract_string_values(item: Any) -> list[str]:
+        if isinstance(item, list):
+            result = []
+            for p in item:
+                if isinstance(p, str):
+                    result.append(p)
+                elif isinstance(p, dict):
+                    for v in p.values():
+                        if isinstance(v, str) and v:
+                            result.append(v)
+            return result
+        elif isinstance(item, dict):
+            return [str(v) for v in item.values() if v]
+        return []
+
+    @staticmethod
     def _to_summary_model(data: dict[str, Any]) -> Summary:
         action_items = [
             ActionItem(
-                task=item.get("task", ""),
-                assigned_to=item.get("assigned_to"),
-                deadline=item.get("deadline"),
-                priority=item.get("priority"),
+                task=str(item.get("task", "")) if isinstance(item, dict) else str(item),
+                assigned_to=item.get("assigned_to") if isinstance(item, dict) else None,
+                deadline=item.get("deadline") if isinstance(item, dict) else None,
+                priority=item.get("priority") if isinstance(item, dict) else "medium",
             )
             for item in data.get("action_items", [])
         ]
 
+        key_points = LLMSummarizer._extract_string_values(data.get("key_points", []))
+        decisions = LLMSummarizer._extract_string_values(data.get("decisions", []))
+
+        raw_participants = data.get("participants")
+        if isinstance(raw_participants, list):
+            participants = []
+            for p in raw_participants:
+                if isinstance(p, str):
+                    participants.append(p)
+                elif isinstance(p, dict):
+                    name = p.get("imie") or p.get("name") or p.get("imie_i_nazwisko")
+                    if name:
+                        participants.append(str(name))
+                    elif p.values():
+                        for v in p.values():
+                            if isinstance(v, str) and v:
+                                participants.append(v)
+        elif isinstance(raw_participants, dict):
+            participants = [str(v) for v in raw_participants.values() if v]
+        else:
+            participants = None
+
         return Summary(
             overview=data.get("overview", ""),
-            key_points=data.get("key_points", []),
-            decisions=data.get("decisions", []),
+            key_points=key_points,
+            decisions=decisions,
             action_items=action_items,
-            participants=data.get("participants"),
+            participants=participants,
         )
 
 

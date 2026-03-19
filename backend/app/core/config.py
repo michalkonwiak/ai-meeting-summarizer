@@ -31,7 +31,7 @@ class Settings(BaseSettings):
         description="Device for Whisper inference: auto, cpu, cuda",
     )
     whisper_compute_type: str = Field(
-        default="int8_float16",
+        default="int8",
         description="CTranslate2 compute type: int8_float16, int8, float16, float32",
     )
     whisper_beam_size: int = Field(
